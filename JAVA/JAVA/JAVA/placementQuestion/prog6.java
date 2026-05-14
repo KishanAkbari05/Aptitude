@@ -1,0 +1,29 @@
+// Given the principal amount (P), rate of interest per annum (R), and loan tenure in 
+// months (N), write a program to calculate the EMI (Equated Monthly Installment) for 
+// a loan.
+// Input : Enter principal amount (P): 500000
+//  Enter annual interest rate (R): 7.5
+//  Enter loan tenure in months (N): 60
+// Output: The EMI per month is: 10013.05
+
+import java.util.Scanner;
+
+public class prog6 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter principal amount (P): ");
+        double P = sc.nextDouble();
+
+        System.out.print("Enter annual interest rate (R): ");
+        double R = sc.nextDouble();
+
+        System.out.print("Enter loan tenure in months (N): ");
+        int N = sc.nextInt();
+
+        double monthlyRate = R / (12 * 100); // Convert annual rate to monthly and percentage to decimal
+        double EMI = (P * monthlyRate * Math.pow(1 + monthlyRate, N)) / (Math.pow(1 + monthlyRate, N) - 1);
+
+        System.out.printf("The EMI per month is: %.2f\n", EMI);
+    }
+}
